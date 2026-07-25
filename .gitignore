@@ -1,0 +1,18 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 虚拟环境和编辑器配置
+.venv/
+venv/
+.idea/
+.vscode/
+
+# 可由代码重新生成的数据集和模型文件
+data/
+artifacts/
+
+# 测试与系统临时文件
+.pytest_cache/
+.coverage
+.DS_Store

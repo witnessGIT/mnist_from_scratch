@@ -1,0 +1,4 @@
+# PyTorch 提供张量运算、神经网络模块、优化器以及 CPU/GPU 计算能力。
+torch>=2.7.0
+# TorchVision 提供 MNIST 数据集、图像预处理工具以及用于测试的虚拟图像数据集。
+torchvision>=0.22.0
