@@ -5,7 +5,8 @@ from PIL import Image, ImageOps  # PIL 读取灰度图，ImageOps 可以把黑�
 from torchvision import datasets, transforms  # 用来读取 MNIST 测试集并将图片转为张量。
 
 import config  # 从唯一的配置文件读取模型路径、图片选项和设备参数。
-from mnist_project.model import MNISTModel, softmax  # 导入训练时相同的模型结构和概率函数。
+from mnist_project.model import softmax  # 导入手写 Softmax。
+from mnist_project.tutorial_model import TutorialMNISTModel  # 导入训练时相同的教程三层结构。
 
 
 def load_input():  # 把配置指定的图片处理成模型需要的 [1,1,28,28]。
@@ -24,7 +25,7 @@ def main():  # 组织加载模型、加载图片、计算概率和打印结果�
     use_cuda = torch.cuda.is_available() and not config.FORCE_CPU  # 根据硬件和配置决定是否启用 CUDA。
     device = torch.device("cuda" if use_cuda else "cpu")  # 创建推理计算使用的设备对象。
     checkpoint = torch.load(config.MODEL_PATH, map_location=device, weights_only=True)  # 从配置路径读取参数字典。
-    model = MNISTModel(checkpoint["hidden_size"]).to(device)  # 先按保存的隐藏层大小创建空模型。
+    model = TutorialMNISTModel().to(device)  # 创建与训练时一致的 784→512→512→10 模型。
     model.load_state_dict(checkpoint["model_state"])  # 再把训练得到的 W1、b1、W2、b2 填入模型。
     model.eval()  # 切换到评估模式，表示这里只做预测、不做训练。
 

@@ -3,10 +3,11 @@
 import torch  # 使用 torch 的张量、设备和关闭梯度功能。
 from torch.utils.data import DataLoader  # 导入批量数据加载器类型。
 
-from .model import MNISTModel, cross_entropy  # 导入模型和本项目手写的损失函数。
+from .model import cross_entropy  # 继续使用本项目展开编写的交叉熵。
+from .tutorial_model import TutorialMNISTModel  # 使用 PyTorch 官方教程三层模型。
 
 
-def train_one_epoch(model: MNISTModel, loader: DataLoader, optimizer, device: torch.device) -> float:  # 完整学习训练集一次。
+def train_one_epoch(model: TutorialMNISTModel, loader: DataLoader, optimizer, device: torch.device) -> float:  # 完整学习训练集一次。
     model.train()  # 切换为训练模式；这是使用 PyTorch 模型时的标准动作。
     total_loss = 0.0  # 累计所有样本的损失，最后用于计算平均值。
     total_samples = 0  # 记录这一轮一共处理了多少张图片。
@@ -29,7 +30,7 @@ def train_one_epoch(model: MNISTModel, loader: DataLoader, optimizer, device: to
 
 
 @torch.no_grad()  # 测试不更新参数，因此关闭梯度以节省内存并加快计算。
-def evaluate(model: MNISTModel, loader: DataLoader, device: torch.device) -> tuple[float, float]:  # 测量损失和准确率。
+def evaluate(model: TutorialMNISTModel, loader: DataLoader, device: torch.device) -> tuple[float, float]:  # 测量损失和准确率。
     model.eval()  # 切换为评估模式，明确告诉模型现在只做推理。
     total_loss, total_correct, total_samples = 0.0, 0, 0  # 初始化损失、正确数和总数。
     for images, labels in loader:  # 逐批读取测试图片及其正确答案。
